@@ -1,0 +1,243 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PyWin11.MainWindow"
+        Title="PyWin11"
+        Width="1280" Height="800"
+        MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="#171A20"
+        RequestedThemeVariant="Dark">
+
+  <Window.Resources>
+    <StreamGeometry x:Key="IconFolder">M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z</StreamGeometry>
+    <StreamGeometry x:Key="IconBrowser">M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z</StreamGeometry>
+    <StreamGeometry x:Key="IconStore">M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z</StreamGeometry>
+    <StreamGeometry x:Key="IconSettings">M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z</StreamGeometry>
+    <StreamGeometry x:Key="IconTerminal">M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.58-2.59L7.5 9l4 4-4 4z</StreamGeometry>
+    <StreamGeometry x:Key="IconCalculator">M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-6 16h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zM7 7h10v2H7V7zm0 4h2v2H7v-2zm0 4h2v2H7v-2z</StreamGeometry>
+    <StreamGeometry x:Key="IconPower">M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z</StreamGeometry>
+    <StreamGeometry x:Key="IconTrash">M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z</StreamGeometry>
+  </Window.Resources>
+
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="Foreground" Value="#E8EDF5"/>
+      <Setter Property="Background" Value="#303640"/>
+      <Setter Property="BorderBrush" Value="#424B59"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="9"/>
+      <Setter Property="Padding" Value="12,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button:pointerover">
+      <Setter Property="Background" Value="#3B4655"/>
+      <Setter Property="BorderBrush" Value="#5B789E"/>
+    </Style>
+    <Style Selector="Button.desktop-icon">
+      <Setter Property="Width" Value="104"/>
+      <Setter Property="Height" Value="112"/>
+      <Setter Property="Padding" Value="5"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="CornerRadius" Value="10"/>
+    </Style>
+    <Style Selector="Button.desktop-icon:pointerover">
+      <Setter Property="Background" Value="#303A49"/>
+      <Setter Property="BorderBrush" Value="#46566B"/>
+    </Style>
+    <Style Selector="Button.start-app">
+      <Setter Property="Width" Value="145"/>
+      <Setter Property="Height" Value="88"/>
+      <Setter Property="Padding" Value="8"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="CornerRadius" Value="10"/>
+    </Style>
+    <Style Selector="Button.start-app:pointerover">
+      <Setter Property="Background" Value="#343D4A"/>
+      <Setter Property="BorderBrush" Value="#46566B"/>
+    </Style>
+    <Style Selector="Button.task-app">
+      <Setter Property="Width" Value="40"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style Selector="Button.task-app:pointerover">
+      <Setter Property="Background" Value="#2D2D2D"/>
+    </Style>
+    <Style Selector="Border.icon-tile">
+      <Setter Property="Width" Value="48"/>
+      <Setter Property="Height" Value="48"/>
+      <Setter Property="CornerRadius" Value="13"/>
+      <Setter Property="Background" Value="#344A66"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="PathIcon">
+      <Setter Property="Width" Value="24"/>
+      <Setter Property="Height" Value="24"/>
+      <Setter Property="Foreground" Value="#E8EDF5"/>
+    </Style>
+    <Style Selector="Button.settings-nav">
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="12,10"/>
+      <Setter Property="CornerRadius" Value="7"/>
+      <Setter Property="FontSize" Value="14"/>
+    </Style>
+    <Style Selector="Button.settings-nav:pointerover">
+      <Setter Property="Background" Value="#303A49"/>
+    </Style>
+    <Style Selector="Button.settings-nav.active">
+      <Setter Property="Background" Value="#294F79"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid Name="Desktop" Background="#171A20">
+    <Grid RowDefinitions="*,68">
+      <Grid Grid.Row="0" Margin="28,26">
+        
+        <Canvas Name="DesktopIcons" Background="Transparent">
+          <Button Name="ExplorerShortcut" Classes="desktop-icon" Canvas.Left="0" Canvas.Top="0">
+            <StackPanel Spacing="9" HorizontalAlignment="Center">
+              <Border Classes="icon-tile" Background="#294F79"><PathIcon Data="{StaticResource IconFolder}" Width="28" Height="28"/></Border>
+              <TextBlock Text="Проводник" FontSize="12" Foreground="#E8EDF5" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Name="BrowserShortcut" Classes="desktop-icon" Canvas.Left="114" Canvas.Top="0">
+            <StackPanel Spacing="9" HorizontalAlignment="Center">
+              <Border Classes="icon-tile" Background="#285C72"><PathIcon Data="{StaticResource IconBrowser}" Width="28" Height="28"/></Border>
+              <TextBlock Text="PyWin Browser" FontSize="12" Foreground="#E8EDF5" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Name="StoreShortcut" Classes="desktop-icon" Canvas.Left="228" Canvas.Top="0">
+            <StackPanel Spacing="9" HorizontalAlignment="Center">
+              <Border Classes="icon-tile" Background="#4C456F"><PathIcon Data="{StaticResource IconStore}" Width="28" Height="28"/></Border>
+              <TextBlock Text="PyWin Store" FontSize="12" Foreground="#E8EDF5" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Name="SettingsShortcut" Classes="desktop-icon" Canvas.Left="342" Canvas.Top="0">
+            <StackPanel Spacing="9" HorizontalAlignment="Center">
+              <Border Classes="icon-tile" Background="#46515F"><PathIcon Data="{StaticResource IconSettings}" Width="28" Height="28"/></Border>
+              <TextBlock Text="Настройки" FontSize="12" Foreground="#E8EDF5" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Name="TerminalShortcut" Classes="desktop-icon" Canvas.Left="456" Canvas.Top="0">
+            <StackPanel Spacing="9" HorizontalAlignment="Center">
+              <Border Classes="icon-tile" Background="#354B43"><PathIcon Data="{StaticResource IconTerminal}" Width="28" Height="28"/></Border>
+              <TextBlock Text="Терминал" FontSize="12" Foreground="#E8EDF5" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Name="CalculatorShortcut" Classes="desktop-icon" Canvas.Left="570" Canvas.Top="0">
+            <StackPanel Spacing="9" HorizontalAlignment="Center">
+              <Border Classes="icon-tile" Background="#66513B"><PathIcon Data="{StaticResource IconCalculator}" Width="28" Height="28"/></Border>
+              <TextBlock Text="Калькулятор" FontSize="12" Foreground="#E8EDF5" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Name="TrashShortcut" Classes="desktop-icon" Canvas.Left="684" Canvas.Top="0">
+            <StackPanel Spacing="9" HorizontalAlignment="Center">
+              <Border Classes="icon-tile" Background="#5B4B3F"><PathIcon Data="{StaticResource IconTrash}" Width="28" Height="28"/></Border>
+              <TextBlock Text="Корзина" FontSize="12" Foreground="#E8EDF5" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </Canvas>
+
+        <Border Name="StartMenu" Width="580" Height="540" Padding="25" CornerRadius="16" Background="#252A33" BorderBrush="#414B59" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,18" IsVisible="False">
+          <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="18">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="Закреплённые" FontSize="21" FontWeight="SemiBold" Foreground="#F3F6FB" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="PyWin11" Foreground="#AAB7C8" VerticalAlignment="Center" FontSize="12"/>
+            </Grid>
+            <TextBox Grid.Row="1" PlaceholderText="Поиск приложений" Height="40" Background="#1B2028" Foreground="#F3F6FB" BorderBrush="#424D5C" CornerRadius="9"/>
+            <UniformGrid Grid.Row="2" Columns="2" Rows="3" ColumnSpacing="10" RowSpacing="7">
+              <Button Classes="start-app" Click="Explorer_Click">
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                  <Border Classes="icon-tile" Width="40" Height="40" Background="#294F79"><PathIcon Data="{StaticResource IconFolder}" Width="24" Height="24"/></Border>
+                  <TextBlock Text="Проводник" Foreground="#E8EDF5" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button Classes="start-app" Click="Browser_Click">
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                  <Border Classes="icon-tile" Width="40" Height="40" Background="#285C72"><PathIcon Data="{StaticResource IconBrowser}" Width="24" Height="24"/></Border>
+                  <TextBlock Text="PyWin Browser" Foreground="#E8EDF5" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button Classes="start-app" Click="Store_Click">
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                  <Border Classes="icon-tile" Width="40" Height="40" Background="#4C456F"><PathIcon Data="{StaticResource IconStore}" Width="24" Height="24"/></Border>
+                  <TextBlock Text="PyWin Store" Foreground="#E8EDF5" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button Classes="start-app" Click="Settings_Click">
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                  <Border Classes="icon-tile" Width="40" Height="40" Background="#46515F"><PathIcon Data="{StaticResource IconSettings}" Width="24" Height="24"/></Border>
+                  <TextBlock Text="Настройки" Foreground="#E8EDF5" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button Classes="start-app" Click="Terminal_Click">
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                  <Border Classes="icon-tile" Width="40" Height="40" Background="#354B43"><PathIcon Data="{StaticResource IconTerminal}" Width="24" Height="24"/></Border>
+                  <TextBlock Text="Терминал" Foreground="#E8EDF5" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button Classes="start-app" Click="Calculator_Click">
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                  <Border Classes="icon-tile" Width="40" Height="40" Background="#66513B"><PathIcon Data="{StaticResource IconCalculator}" Width="24" Height="24"/></Border>
+                  <TextBlock Text="Калькулятор" Foreground="#E8EDF5" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </UniformGrid>
+            <Border Grid.Row="3" BorderBrush="#414B59" BorderThickness="0,1,0,0" Padding="0,13,0,0">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                  <Border Width="34" Height="34" CornerRadius="17" Background="#D9E9F8" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="🐧" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <TextBlock Text="PyWin11" Foreground="#E8EDF5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="⏻  Питание" Click="PowerMenu_Click"/>
+              </Grid>
+            </Border>
+          </Grid>
+        </Border>
+
+        <Border Name="PowerMenu" Width="230" Padding="12" CornerRadius="13" Background="#252A33" BorderBrush="#414B59" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,18,18" IsVisible="False">
+          <StackPanel Spacing="8">
+            <Button Content="⏻  Выключить" Click="Shutdown_Click"/>
+            <Button Content="↻  Перезапустить" Click="Restart_Click"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Border Name="Taskbar" Grid.Row="1" Background="#1F1F1F" BorderBrush="#3A4350" BorderThickness="0,1,0,0">
+        <Grid ColumnDefinitions="*,Auto,*" Margin="18,0">
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+            <Button Name="PenguinStartButton" Width="40" Height="40" Content="🐧" FontSize="24" Background="Transparent" BorderThickness="0" Click="StartButton_Click"/>
+            <Button Classes="task-app" Click="Explorer_Click"><PathIcon Data="{StaticResource IconFolder}" Width="20" Height="20"/></Button>
+            <Button Classes="task-app" Click="Browser_Click"><PathIcon Data="{StaticResource IconBrowser}" Width="20" Height="20"/></Button>
+            <Button Classes="task-app" Click="Store_Click"><PathIcon Data="{StaticResource IconStore}" Width="20" Height="20"/></Button>
+            <Button Classes="task-app" Click="Settings_Click"><PathIcon Data="{StaticResource IconSettings}" Width="20" Height="20"/></Button>
+            <Button Classes="task-app" Click="Terminal_Click"><PathIcon Data="{StaticResource IconTerminal}" Width="20" Height="20"/></Button>
+            <Button Classes="task-app" Click="Calculator_Click"><PathIcon Data="{StaticResource IconCalculator}" Width="20" Height="20"/></Button>
+            <Button Classes="task-app" Click="Trash_Click"><PathIcon Data="{StaticResource IconTrash}" Width="20" Height="20"/></Button>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="13" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button Content="⏻" FontSize="19" Background="Transparent" BorderThickness="0" Click="PowerMenu_Click"/>
+            <StackPanel Spacing="2" VerticalAlignment="Center">
+              <TextBlock Name="ClockText" Text="00:00" FontSize="13" Foreground="#F1F4F8" HorizontalAlignment="Right"/>
+              <TextBlock Name="DateText" Text="01.01.2026" FontSize="11" Foreground="#AAB4C2" HorizontalAlignment="Right"/>
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

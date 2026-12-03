@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.WebView"
+        x:Class="PyWin11.BrowserWindow"
+        Title="PyWin Browser"
+        Width="1100"
+        Height="720"
+        MinWidth="650"
+        MinHeight="450"
+        Background="#171A20">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Border Grid.Row="0"
+                Background="#222630"
+                Padding="12">
+            <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto"
+                  ColumnSpacing="8">
+
+                <Button x:Name="BackButton"
+                        Grid.Column="0"
+                        Content="←"
+                        Click="Back_Click"/>
+
+                <Button x:Name="ForwardButton"
+                        Grid.Column="1"
+                        Content="→"
+                        Click="Forward_Click"/>
+
+                <Button Grid.Column="2"
+                        Content="↻"
+                        Click="Refresh_Click"/>
+
+                <TextBox x:Name="AddressBox"
+                         Grid.Column="3"
+                         Watermark="Введите адрес сайта..."
+                         VerticalContentAlignment="Center"
+                         KeyDown="Address_KeyDown"/>
+
+                <Button Grid.Column="4"
+                        Content="Перейти"
+                        Click="Go_Click"/>
+            </Grid>
+        </Border>
+
+        <controls:NativeWebView x:Name="Browser"
+                                Grid.Row="1"
+                                Source="https://www.google.com/"/>
+    </Grid>
+</Window>
